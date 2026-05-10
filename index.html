@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OJT Vlog | SUSTENA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="hero-section">
+            <div class="hero-content">
+                <h1>OJT Development Journal</h1>
+                <p class="subtitle">APAO Project | APAO Back-End Integration</p>
+                <div class="date-badge">March 01, 2026 – May 16, 2026</div>
+            </div>
+            
+            <div class="progress-widget">
+                <div class="progress-header">
+                    <span>Total Hours Completed</span>
+                    <span class="hours-text"><strong id="hours-logged">446</strong> / 486 hrs</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-fill"></div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="weeks-controls">
+                <nav id="weeks-nav" class="weeks-nav" aria-label="Week navigation"></nav>
+                <div class="weeks-actions">
+                    <label for="week-select" class="sr-only">Jump to week</label>
+                    <select id="week-select" aria-label="Jump to week"></select>
+                    <button id="expand-all" class="btn">Expand all</button>
+                    <button id="collapse-all" class="btn">Collapse all</button>
+                </div>
+            </div>
+            <div id="weeks-container"><!-- weeks will be rendered here by script.js --></div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

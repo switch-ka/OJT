@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="g2" x1="0" x2="1">
+      <stop offset="0" stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="#061426"/>
+  <rect x="60" y="80" width="1480" height="740" rx="16" fill="url(#g2)" opacity="0.11"/>
+  <g fill="#e6e9ff" font-family="Inter, Arial, sans-serif">
+    <text x="100" y="200" font-size="48" font-weight="700">Database Planning</text>
+    <text x="100" y="260" font-size="28">Schema diagrams and endpoint mapping</text>
+  </g>
+</svg>
