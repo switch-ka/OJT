@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
         {
             id: 1,
             title: 'Orientation, Planning, Design',
-            date: 'March 01, 2026',
+        date: 'March 01, 2026',
             summary: 'Introductions, project goals, and a plan for the Business Intelligence system for the Albay Provincial Agricultural Office.',
             did: [
                 'Attended orientation and project briefing',
@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 'Tech stack and starter plan finalized'
             ],
             next: 'Convert Figma to HTML/CSS prototypes, initialize repo, and begin implementing API endpoints and mocks.',
-            images: [ 'assets/doc1.png', 'assets/doc2.jpg' ]
+            images: ['assets/doc2.jpg' ]
         }
     ];
 
@@ -360,6 +360,43 @@ document.addEventListener("DOMContentLoaded", () => {
             next: 'Implement requested backend features, continue integration testing, and finalize admin documentation for handover.',
             images: ['assets/doc8.jpg']
         };
+
+        // Insert the new Week 1 (user-provided content) and renumber all weeks so
+        // the current week 1 becomes week 2, week 2 -> week 3, ..., week 11 -> week 12
+        const newWeek1 = {
+            // id will be adjusted below when we renumber
+            id: 0,
+            title: '1st week and Introduction/Orientation',
+            date: 'February 23, 2026',
+            summary: `During the first week of internship, we attended orientation regarding the internship program, workplace expectations, and projects overview. Our team discussed the features and objectives of the Business Intelligence System to be developed for the Albay Provincial Office. We also presented our previous capstone projects to allow our mentor to evaluate our technical skills and knowledge in different programming languages, frameworks, and tools. After several brainstorming sessions, the team finalized the technology stack to be used for deployment. I was assigned to the back-end development team, where we started creating system prototypes and layouts using Figma.`,
+            did: [
+                'Attended orientation and project briefing',
+                'Presented previous capstone projects for mentor evaluation',
+                'Discussed features and objectives of the Business Intelligence System for APAO',
+                'Finalized technology stack after team brainstorming sessions',
+                'Started creating system prototypes and layouts using Figma as part of the front-end/back-end collaboration'
+            ],
+            role: {
+                text: 'Back-end team — I was assigned to back-end development where I focused on planning API contracts, data models, and integration points while collaborating with the UI/UX prototype work.',
+                tasks: [
+                    'Draft initial database schema and relationships',
+                    'Sketch RESTful API contracts to support prototype flows',
+                    'Coordinate with front-end prototyping to ensure data shapes and interactions',
+                    'Prepare repository layout and CI basics for team onboarding'
+                ]
+            },
+            accomplishments: [
+                'Team alignment on project goals and tech stack',
+                'Prototype flows established in Figma to guide implementation',
+                'Initial backend planning and API contract sketches completed'
+            ],
+            next: 'Convert Figma prototypes to HTML/CSS, initialize repository, and begin implementing API endpoints and mocks.',
+            images: ['assets/doc1.png']
+        };
+
+        // Prepend the new Week 1 and renumber all weeks so ids match their position (1..12)
+        weeks.unshift(newWeek1);
+        weeks.forEach((w, i) => { w.id = i + 1; });
 
     const container = document.getElementById('weeks-container');
     const nav = document.getElementById('weeks-nav');
