@@ -1,46 +1,705 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OJT Vlog | SUSTENA</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Notes — Karl's OJT Journal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f0e; --surface: #141714; --card: #191c18;
+    --accent: #a8e063; --accent2: #f0c674; --accent3: #7ec8e3;
+    --text: #e8ede8; --muted: #7a8a7a; --border: #252a24; --tag-bg: #1e251d;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events: none; z-index: 999; opacity: .4; }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 4rem 6vw 5rem; position: relative; overflow: hidden; }
+  .hero-bg-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(168,224,99,.04) 1px,transparent 1px), linear-gradient(90deg,rgba(168,224,99,.04) 1px,transparent 1px); background-size: 60px 60px; animation: gridFloat 20s ease-in-out infinite; }
+  @keyframes gridFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  .hero-orb { position: absolute; border-radius: 50%; filter: blur(100px); opacity: .15; animation: orbPulse 8s ease-in-out infinite; }
+  .orb1 { width:600px;height:600px;background:var(--accent);top:-150px;right:-100px; }
+  .orb2 { width:400px;height:400px;background:var(--accent2);bottom:100px;left:-100px;animation-delay:-4s; }
+  @keyframes orbPulse { 0%,100%{transform:scale(1);opacity:.12} 50%{transform:scale(1.1);opacity:.18} }
+  .hero-tag { display:inline-flex;align-items:center;gap:8px;background:var(--tag-bg);border:1px solid var(--border);border-radius:100px;padding:6px 16px;font-family:'DM Mono',monospace;font-size:.72rem;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:2rem;width:fit-content;animation:fadeUp .8s ease both; }
+  .hero-tag::before { content:'';width:6px;height:6px;background:var(--accent);border-radius:50%;animation:blink 2s infinite; }
+  @keyframes blink { 0%,100%{opacity:1}50%{opacity:.2} }
+  .hero-title { font-family:'Playfair Display',serif;font-size:clamp(3.5rem,10vw,9rem);font-weight:900;line-height:.9;letter-spacing:-.02em;animation:fadeUp .8s ease .15s both; }
+  .hero-title .line2 { color:transparent;-webkit-text-stroke:1px rgba(168,224,99,.4);display:block; }
+  .hero-title .accent-word { color:var(--accent);font-style:italic; }
+  .hero-meta { display:flex;align-items:center;gap:3rem;margin-top:2.5rem;flex-wrap:wrap;animation:fadeUp .8s ease .3s both; }
+  .hero-meta-item { display:flex;flex-direction:column;gap:2px; }
+  .hero-meta-label { font-family:'DM Mono',monospace;font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.12em; }
+  .hero-meta-value { font-size:.92rem;color:var(--text);font-weight:500; }
+  .hero-divider { height:1px;background:linear-gradient(90deg,var(--accent) 0%,transparent 60%);margin-top:3rem;animation:fadeUp .8s ease .45s both; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)} }
+
+  /* SECTIONS */
+  .intro { padding:6rem 6vw;max-width:1200px; }
+  .section-label { font-family:'DM Mono',monospace;font-size:.7rem;color:var(--accent);text-transform:uppercase;letter-spacing:.15em;margin-bottom:1.5rem;display:flex;align-items:center;gap:12px; }
+  .section-label::after { content:'';flex:1;max-width:60px;height:1px;background:var(--accent);opacity:.5; }
+  .intro-text { font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,2.2rem);font-weight:400;line-height:1.5;color:var(--text);max-width:750px; }
+  .intro-text em { color:var(--accent);font-style:italic; }
+
+  /* IMAGE GUIDE BANNER */
+  .image-guide { background:rgba(168,224,99,.05);border:1px solid rgba(168,224,99,.15);border-radius:12px;padding:1.5rem 2rem;margin:0 6vw;display:flex;gap:1.5rem;align-items:flex-start; }
+  .image-guide-body { font-size:.85rem;color:var(--muted);line-height:1.7; }
+  .image-guide-body strong { color:var(--text);font-weight:500; }
+  .image-guide-body code { font-family:'DM Mono',monospace;font-size:.82rem;background:var(--tag-bg);padding:1px 6px;border-radius:4px;color:var(--accent); }
+
+  /* STATS */
+  .stats-bar { display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:0 6vw; }
+  .stat-item { padding:3rem 2rem;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:.5rem; }
+  .stat-item:last-child { border-right:none; }
+  .stat-number { font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:var(--accent);line-height:1; }
+  .stat-label { font-size:.82rem;color:var(--muted); }
+
+  /* WEEKS */
+  .weeks-section { padding:2rem 6vw 8rem; }
+  .weeks-header { display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:4rem;gap:2rem;flex-wrap:wrap; }
+  .weeks-title { font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:700; }
+  .weeks-count { font-family:'DM Mono',monospace;font-size:.8rem;color:var(--muted);padding-bottom:.5rem; }
+  .weeks-list { display:grid;gap:1.5px; }
+
+  /* CARD — 3-zone grid: sidebar | image (top) + content (bottom) */
+  .week-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 0;
+    overflow: hidden; position: relative;
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    grid-template-rows: 190px auto;
+    transition: all .4s ease;
+  }
+  .week-card:first-child { border-radius: 16px 16px 0 0; }
+  .week-card:last-child  { border-radius: 0 0 16px 16px; }
+  .week-card::before { content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);transform:scaleY(0);transition:transform .3s ease;transform-origin:bottom; }
+  .week-card:hover::before { transform:scaleY(1); }
+  .week-card:hover { background:#1d211c;border-color:rgba(168,224,99,.2); }
+
+  /* SIDEBAR — spans both rows */
+  .week-sidebar {
+    grid-column: 1; grid-row: 1 / 3;
+    padding: 2rem 1.5rem;
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; justify-content: space-between;
+    background: rgba(168,224,99,.02);
+  }
+  .week-top { display:flex;flex-direction:column;gap:.6rem; }
+  .week-number { font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:900;color:rgba(168,224,99,.15);line-height:1;transition:color .3s ease; }
+  .week-card:hover .week-number { color:rgba(168,224,99,.4); }
+  .week-label { font-family:'DM Mono',monospace;font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em; }
+  .week-icon-badge { width:50px;height:50px;background:var(--tag-bg);border:1px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;transition:border-color .3s ease; }
+  .week-card:hover .week-icon-badge { border-color:rgba(168,224,99,.3); }
+  .week-tags { display:flex;flex-direction:column;gap:6px; }
+  .week-tag { display:inline-block;font-family:'DM Mono',monospace;font-size:.63rem;padding:3px 10px;border-radius:4px;background:var(--tag-bg);border:1px solid var(--border);color:var(--muted);width:fit-content;text-transform:uppercase;letter-spacing:.05em; }
+  .week-tag.hl  { background:rgba(168,224,99,.08);border-color:rgba(168,224,99,.25);color:var(--accent); }
+  .week-tag.gld { background:rgba(240,198,116,.08);border-color:rgba(240,198,116,.25);color:var(--accent2); }
+  .week-tag.bl  { background:rgba(126,200,227,.08);border-color:rgba(126,200,227,.25);color:var(--accent3); }
+
+  /* IMAGE SLOT — top-right zone */
+  .week-image-slot {
+    grid-column: 2; grid-row: 1;
+    position: relative; overflow: hidden;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .week-image-slot::before { content:'';position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent,transparent 8px,rgba(168,224,99,.025) 8px,rgba(168,224,99,.025) 9px);pointer-events:none; }
+  .week-image-slot img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease; }
+  /* Tweak specifically for Week 3: shift the focal point up and boost brightness/contrast so the subject is clearer. 
+    Also hide the decorative stripe overlay for this card which can obscure detail. Adjust values as needed. */
+  .weeks-list > .week-card:nth-of-type(3) .week-image-slot::before { display: none; }
+  .weeks-list > .week-card:nth-of-type(3) .week-image-slot img { object-position: 50% 75%; filter: brightness(1.06) contrast(1.03) saturate(1.02); }
+  /* Tweak for Week 4: lower the visible area of the photo so more of the scene below the top is shown */
+  .weeks-list > .week-card:nth-of-type(4) .week-image-slot::before { display: none; }
+  .weeks-list > .week-card:nth-of-type(4) .week-image-slot img { object-position: 50% 78%; filter: brightness(1.04) contrast(1.02) saturate(1.02); }
+  /* Tweak for Week 7: use the meet image and shift the focal area down so the subject is visible */
+  .weeks-list > .week-card:nth-of-type(7) .week-image-slot::before { display: none; }
+  .weeks-list > .week-card:nth-of-type(7) .week-image-slot img { object-position: 50% 65%; filter: brightness(1.05) contrast(1.03) saturate(1.02); }
+  /* Tweak for Week 11: ensure the live image is framed lower so content is visible */
+  .weeks-list > .week-card:nth-of-type(11) .week-image-slot::before { display: none; }
+  .weeks-list > .week-card:nth-of-type(11) .week-image-slot img { object-position: 50% 70%; filter: brightness(1.03) contrast(1.02) saturate(1.02); }
+  /* Tweak for Week 12: show lower area of farm image so activity is visible */
+  .weeks-list > .week-card:nth-of-type(12) .week-image-slot::before { display: none; }
+  .weeks-list > .week-card:nth-of-type(12) .week-image-slot img { object-position: 50% 75%; filter: brightness(1.05) contrast(1.03) saturate(1.02); }
+  .week-image-slot img.loaded { opacity:1; }
+  .slot-placeholder { display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:1.5rem;position:relative;z-index:1; }
+  .slot-placeholder svg { opacity:.3; }
+  .slot-label { font-family:'DM Mono',monospace;font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;opacity:.6; }
+  .slot-hint { font-size:.72rem;color:var(--muted);opacity:.4; }
+
+  /* Upload button shown on empty image slots (local preview only) */
+  .upload-btn { margin-top:8px; background:transparent; border:1px solid var(--border); color:var(--accent); padding:6px 10px; border-radius:6px; font-family:'DM Mono',monospace; font-size:.78rem; cursor:pointer; }
+  .upload-btn:hover { border-color:rgba(168,224,99,.4); background:rgba(168,224,99,.02); }
+
+  /* CONTENT — bottom-right zone */
+  .week-content { grid-column: 2; grid-row: 2; padding: 1.8rem 2.5rem; }
+  .week-title { font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;margin-bottom:.8rem; }
+  .week-body { font-size:.88rem;color:#9aaa98;line-height:1.85;max-width:680px; }
+  .week-body strong { color:var(--text);font-weight:500; }
+
+  /* MILESTONE */
+  .week-card.milestone { background:linear-gradient(135deg,#191c18,#1a2018); }
+  .week-card.milestone .week-sidebar { background:rgba(168,224,99,.04); }
+  .week-card.milestone .week-number { color:rgba(168,224,99,.3); }
+  .milestone-badge { display:inline-flex;align-items:center;gap:6px;background:rgba(168,224,99,.1);border:1px solid rgba(168,224,99,.3);border-radius:4px;padding:4px 10px;font-family:'DM Mono',monospace;font-size:.63rem;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.8rem; }
+
+  /* CLOSING */
+  .closing { padding:8rem 6vw;position:relative;overflow:hidden; }
+  .closing-inner { max-width:900px;margin:0 auto;text-align:center;position:relative;z-index:1; }
+  .closing-quote { font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:400;font-style:italic;line-height:1.4;margin-bottom:2rem; }
+  .closing-quote span { color:var(--accent); }
+  .closing-attr { font-family:'DM Mono',monospace;font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.15em; }
+  .closing-bg { position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(168,224,99,.04) 0%,transparent 70%); }
+
+  footer { padding:3rem 6vw;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);flex-wrap:wrap;gap:1rem; }
+  .footer-brand { font-family:'Playfair Display',serif;font-size:1.1rem;font-style:italic;color:var(--muted); }
+  .footer-note { font-family:'DM Mono',monospace;font-size:.7rem;color:var(--muted);text-align:right; }
+
+  .reveal { opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease; }
+  .reveal.visible { opacity:1;transform:translateY(0); }
+
+  @media (max-width:780px) {
+    .week-card { grid-template-columns:1fr;grid-template-rows:auto 160px auto; }
+    .week-sidebar { grid-column:1;grid-row:1;flex-direction:row;border-right:none;border-bottom:1px solid var(--border);padding:1.2rem 1.5rem;gap:1rem; }
+    .week-image-slot { grid-column:1;grid-row:2; }
+    .week-content { grid-column:1;grid-row:3; }
+    .week-number { font-size:2.2rem; }
+    .week-tags { flex-direction:row;flex-wrap:wrap; }
+    .stats-bar { grid-template-columns:repeat(2,1fr); }
+    .stat-item:nth-child(2) { border-right:none; }
+  }
+</style>
 </head>
 <body>
-    <div class="dashboard-container">
-        <header class="hero-section">
-            <div class="hero-content">
-                <h1>OJT Development Journal</h1>
-                <p class="subtitle">APAO Project | APAO Back-End Integration</p>
-                <div class="date-badge">February 23, 2026 – May 16, 2026</div>
-            </div>
-            
-            <div class="progress-widget">
-                <div class="progress-header">
-                    <span>Total Hours Completed</span>
-                    <span class="hours-text"><strong id="hours-logged">446</strong> / 486 hrs</span>
-                </div>
-                <div class="progress-bar-bg">
-                    <div class="progress-bar-fill" id="progress-fill"></div>
-                </div>
-            </div>
-        </header>
 
-        <main>
-            <div class="weeks-controls">
-                <nav id="weeks-nav" class="weeks-nav" aria-label="Week navigation"></nav>
-                <div class="weeks-actions">
-                    <label for="week-select" class="sr-only">Jump to week</label>
-                    <select id="week-select" aria-label="Jump to week"></select>
-                    <button id="expand-all" class="btn">Expand all</button>
-                    <button id="collapse-all" class="btn">Collapse all</button>
-                </div>
-            </div>
-            <div id="weeks-container"><!-- weeks will be rendered here by script.js --></div>
-        </main>
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-tag">OJT Journal · 2025</div>
+  <h1 class="hero-title">Field<br><span class="line2"><span class="accent-word">Notes.</span></span></h1>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><span class="hero-meta-label">Intern</span><span class="hero-meta-value">Karl</span></div>
+    <div class="hero-meta-item"><span class="hero-meta-label">Agency</span><span class="hero-meta-value">Albay Provincial Agricultural Office</span></div>
+    <div class="hero-meta-item"><span class="hero-meta-label">Project</span><span class="hero-meta-value">Business Intelligence System</span></div>
+    <div class="hero-meta-item"><span class="hero-meta-label">Duration</span><span class="hero-meta-value">12 Weeks</span></div>
+  </div>
+  <div class="hero-divider"></div>
+</section>
+
+
+<section class="intro reveal">
+  <div class="section-label">About this Journal</div>
+  <p class="intro-text">Twelve weeks. One government agency. A full-stack system built from scratch. This is a firsthand account of turning <em>blueprints into reality</em> — from Figma wireframes to a live, deployed Business Intelligence System serving the farmers and administrators of Albay Province.</p>
+</section>
+
+<div class="stats-bar reveal">
+  <div class="stat-item"><span class="stat-number">12</span><span class="stat-label">Weeks of OJT</span></div>
+  <div class="stat-item"><span class="stat-number">1</span><span class="stat-label">System Deployed</span></div>
+  <div class="stat-item"><span class="stat-number">APAO</span><span class="stat-label">Government Partner</span></div>
+  <div class="stat-item"><span class="stat-number">∞</span><span class="stat-label">Lessons Learned</span></div>
+</div>
+
+<section class="weeks-section">
+  <div class="weeks-header reveal">
+    <h2 class="weeks-title">Weekly Log</h2>
+    <span class="weeks-count">// 12 entries total</span>
+  </div>
+  <div class="weeks-list">
+
+    <!-- ══ WEEK 1 ══ -->
+    <div class="week-card reveal">
+      <div class="week-sidebar">
+        <div class="week-top">
+          <div class="week-label">Week</div>
+          <div class="week-number">01</div>
+          <div class="week-icon-badge">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+              <rect x="2" y="2" width="10" height="10" rx="2" stroke="#a8e063" stroke-width="1.3"/>
+              <rect x="14" y="2" width="10" height="10" rx="5" stroke="#a8e063" stroke-width="1.3"/>
+              <rect x="2" y="14" width="10" height="10" rx="2" stroke="#7ec8e3" stroke-width="1.3"/>
+              <rect x="14" y="14" width="10" height="10" rx="2" stroke="#f0c674" stroke-width="1.3"/>
+            </svg>
+          </div>
+        </div>
+        <div class="week-tags">
+          <span class="week-tag hl">Orientation</span>
+          <span class="week-tag">Figma</span>
+          <span class="week-tag">Planning</span>
+        </div>
+      </div>
+      <div class="week-image-slot">
+        <!-- WEEK 1 IMAGE: set src to your photo, e.g. src="photos/week1.jpg" -->
+        <img src="assets/doc1.png" alt="Week 1" onload="this.classList.add('loaded')">
+        <div class="slot-placeholder">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="2" y="4" width="32" height="24" rx="4" stroke="#a8e063" stroke-width="1.4"/><circle cx="11" cy="14" r="3" stroke="#a8e063" stroke-width="1.2"/><path d="M2 22l7-6 6 6 6-7 9 9" stroke="#a8e063" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="slot-label">Week 1 Photo</div><div class="slot-hint">set src="" in HTML</div>
+        </div>
+      </div>
+      <div class="week-content">
+        <div class="week-title">Foundations &amp; First Impressions</div>
+        <p class="week-body">The first week served as the foundational phase — comprehensive orientation on program objectives, initial briefings with our industry mentor about the <strong>Business Intelligence System for APAO</strong>. We presented previous capstone projects, finalized our tech stack (<strong>Python, FastAPI, Laravel</strong>), and began high-fidelity prototypes and navigation flows in Figma.</p>
+      </div>
     </div>
 
-    <script src="script.js"></script>
+    <!-- ══ WEEK 2 ══ -->
+    <div class="week-card reveal">
+      <div class="week-sidebar">
+        <div class="week-top">
+          <div class="week-label">Week</div>
+          <div class="week-number">02</div>
+          <div class="week-icon-badge">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+              <path d="M9 6L3 13l6 7" stroke="#a8e063" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M17 6l6 7-6 7" stroke="#a8e063" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M15 8l-4 10" stroke="#f0c674" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="week-tags">
+          <span class="week-tag hl">Dev Start</span>
+          <span class="week-tag">REST API</span>
+          <span class="week-tag bl">Frontend</span>
+        </div>
+      </div>
+      <div class="week-image-slot">
+        <!-- WEEK 2 IMAGE -->
+        <img src="assets/doc2.jpg" alt="Week 2" onload="this.classList.add('loaded')">
+        <div class="slot-placeholder">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="2" y="4" width="32" height="24" rx="4" stroke="#7ec8e3" stroke-width="1.4"/><path d="M12 16l-5 4 5 4M24 16l5 4-5 4M20 11l-4 14" stroke="#7ec8e3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="slot-label">Week 2 Photo</div><div class="slot-hint">set src="" in HTML</div>
+        </div>
+      </div>
+      <div class="week-content">
+        <div class="week-title">From Mockups to Code</div>
+        <p class="week-body">The team shifted from design to active implementation, translating Figma mockups into functional code. The back-end defined <strong>RESTful API contracts</strong> for authentication and data submission. We refined color palettes, revised filtering features based on stakeholder feedback, and used <strong>mock endpoints and JSON fixtures</strong> to allow parallel development.</p>
+      </div>
+    </div>
+
+    <!-- ══ WEEK 3 ══ -->
+    <div class="week-card reveal">
+      <div class="week-sidebar">
+        <div class="week-top">
+          <div class="week-label">Week</div>
+          <div class="week-number">03</div>
+          <div class="week-icon-badge">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+              <rect x="2" y="2" width="9" height="9" rx="2" stroke="#f0c674" stroke-width="1.3"/>
+              <rect x="15" y="2" width="9" height="9" rx="2" stroke="#a8e063" stroke-width="1.3"/>
+              <rect x="2" y="15" width="9" height="9" rx="2" stroke="#a8e063" stroke-width="1.3"/>
+              <rect x="15" y="15" width="9" height="9" rx="2" stroke="#7ec8e3" stroke-width="1.3"/>
+              <path d="M11 6.5h4M6.5 11v4M19.5 11v4M11 19.5h4" stroke="#a8e063" stroke-width="1" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="week-tags">
+          <span class="week-tag gld">Remote Work</span>
+          <span class="week-tag">UI Components</span>
+        </div>
+      </div>
+      <div class="week-image-slot">
+        <!-- WEEK 3 IMAGE -->
+        <img src="assets/doc3.jpg" alt="Week 3" onload="this.classList.add('loaded')">
+        <div class="slot-placeholder">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="3" y="10" width="30" height="18" rx="3" stroke="#f0c674" stroke-width="1.4"/><path d="M12 28v4M24 28v4M8 32h20" stroke="#f0c674" stroke-width="1.2" stroke-linecap="round"/><rect x="6" y="14" width="10" height="6" rx="1" stroke="#f0c674" stroke-width="1.1"/><rect x="20" y="14" width="10" height="6" rx="1" stroke="#f0c674" stroke-width="1.1"/></svg>
+          <div class="slot-label">Week 3 Photo</div><div class="slot-hint">set src="" in HTML</div>
+        </div>
+      </div>
+      <div class="week-content">
+        <div class="week-title">Adapting Under Pressure</div>
+        <p class="week-body">The office workspace became occupied, pushing the team to adapt with remote setups. Despite interruptions, we focused on the <strong>Data Management section</strong>, built a library of reusable UI components for consistency, finalized filtering logic, and integrated the updated APAO and BitHarvest logos into the dashboard.</p>
+      </div>
+    </div>
+
+    <!-- ══ WEEK 4 — MILESTONE ══ -->
+    <div class="week-card milestone reveal">
+      <div class="week-sidebar">
+        <div class="week-top">
+          <div class="week-label">Week</div>
+          <div class="week-number">04</div>
+          <div class="week-icon-badge">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+              <circle cx="6" cy="6" r="3" stroke="#a8e063" stroke-width="1.3"/>
+              <circle cx="6" cy="20" r="3" stroke="#a8e063" stroke-width="1.3"/>
+              <circle cx="20" cy="10" r="3" stroke="#a8e063" stroke-width="1.3"/>
+              <path d="M6 9v8" stroke="#a8e063" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M6 9c0-3 14-3 14 1" stroke="#a8e063" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+              <path d="M20 13c0 4-8 7-14 7" stroke="#a8e063" stroke-width="1.1" stroke-linecap="round" fill="none" stroke-dasharray="2 2"/>
+            </svg>
+          </div>
+        </div>
+        <div class="week-tags">
+          <span class="week-tag hl">Milestone</span>
+          <span class="week-tag">Merge</span>
+          <span class="week-tag gld">Demo</span>
+        </div>
+      </div>
+      <div class="week-image-slot">
+        <!-- WEEK 4 IMAGE -->
+        <img src="assets/presentation.jpg" alt="Week 4" onload="this.classList.add('loaded')">
+        <div class="slot-placeholder">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="3" y="6" width="30" height="22" rx="3" stroke="#a8e063" stroke-width="1.4"/><path d="M13 19l5 4 8-8" stroke="#a8e063" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="slot-label">Week 4 Photo</div><div class="slot-hint">set src="" in HTML</div>
+        </div>
+      </div>
+      <div class="week-content">
+        <div class="milestone-badge">⭐ Key Milestone</div>
+        <div class="week-title">Integration Day &amp; First Official Demo</div>
+        <p class="week-body">A critical week dedicated to merging all feature branches, resolving significant version control conflicts. The major milestone: <strong>presenting the functional interface to APAO officials and employees</strong>. Their feedback guided the team through debugging and UI polishing to prepare the system for full-scale back-end connectivity.</p>
+      </div>
+    </div>
+
+    <!-- ══ WEEK 5 ══ -->
+    <div class="week-card reveal">
+      <div class="week-sidebar">
+        <div class="week-top">
+          <div class="week-label">Week</div>
+          <div class="week-number">05</div>
+          <div class="week-icon-badge">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+              <rect x="2" y="4" width="22" height="14" rx="2" stroke="#7ec8e3" stroke-width="1.3"/>
+              <path d="M7 10h12M7 13.5h8" stroke="#7ec8e3" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M8 18l5 4 5-4" stroke="#7ec8e3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+          </div>
+        </div>
+        <div class="week-tags">
+          <span class="week-tag hl">Stakeholders</span>
+          <span class="week-tag bl">API Sync</span>
+        </div>
+      </div>
+      <div class="week-image-slot">
+        <!-- WEEK 5 IMAGE -->
+        <img src="assets/doc5.png" alt="Week 5" onload="this.classList.add('loaded')">
+        <div class="slot-placeholder">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="13" cy="13" r="5" stroke="#7ec8e3" stroke-width="1.4"/><circle cx="27" cy="13" r="5" stroke="#7ec8e3" stroke-width="1.4"/><path d="M4 30c0-5 4-8 9-8h10c5 0 9 3 9 8" stroke="#7ec8e3" stroke-width="1.3" stroke-linecap="round" fill="none"/></svg>
+          <div class="slot-label">Week 5 Photo</div><div class="slot-hint">set src="" in HTML</div>
+        </div>
+      </div>
+      <div class="week-content">
+        <div class="week-title">Alignment with Department Heads</div>
+        <p class="week-body">High-level progress reports with department heads covered technical state, <strong>deployment strategies</strong>, and long-term system ownership. The back-end team developed data processing and storage routines, while front-end elements were realigned to API requirements — ensuring accurate <strong>real-time data display</strong> across the entire application.</p>
+      </div>
+    </div>
+
+    <!-- ══ WEEK 6 ══ -->
+    <div class="week-card reveal">
+      <div class="week-sidebar">
+        <div class="week-top">
+          <div class="week-label">Week</div>
+          <div class="week-number">06</div>
+          <div class="week-icon-badge">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+              <path d="M3 13L13 4l10 9" stroke="#f0c674" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="7" y="13" width="12" height="10" rx="1.5" stroke="#f0c674" stroke-width="1.3"/>
+              <rect x="10" y="18" width="6" height="5" rx="1" stroke="#f0c674" stroke-width="1.1"/>
+            </svg>
+          </div>
+        </div>
+        <div class="week-tags">
+          <span class="week-tag gld">Holy Week</span>
+          <span class="week-tag">WFH</span>
+          <span class="week-tag">Docs</span>
+        </div>
+      </div>
+      <div class="week-image-slot">
+        <!-- WEEK 6 IMAGE -->
+        <img src="assets/doc7.jpg" alt="Week 6" onload="this.classList.add('loaded')">
+        <div class="slot-placeholder">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M5 20L18 8l13 12" stroke="#f0c674" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="9" y="20" width="18" height="13" rx="2" stroke="#f0c674" stroke-width="1.3"/><rect x="14" y="26" width="8" height="7" rx="1" stroke="#f0c674" stroke-width="1.2"/></svg>
+          <div class="slot-label">Week 6 Photo</div><div class="slot-hint">set src="" in HTML</div>
+        </div>
+      </div>
+      <div class="week-content">
+        <div class="week-title">Remote Sprint &amp; Documentation</div>
+        <p class="week-body">In observance of Holy Week, the team transitioned to mandatory WFH, maintaining accountability through <strong>ClickUp</strong>. With front-end reaching a stable state, we shifted focus toward refining learning modules for future admin users. The back-end team verified all endpoints and ensured <strong>stable database connectivity</strong> under remote conditions.</p>
+      </div>
+    </div>
+
+    <!-- ══ WEEK 7 ══ -->
+    <div class="week-card reveal">
+      <div class="week-sidebar">
+        <div class="week-top">
+          <div class="week-label">Week</div>
+          <div class="week-number">07</div>
+          <div class="week-icon-badge">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+              <rect x="2" y="6" width="16" height="13" rx="2" stroke="#7ec8e3" stroke-width="1.3"/>
+              <path d="M18 10l6-3v12l-6-3" stroke="#7ec8e3" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="week-tags">
+          <span class="week-tag bl">Google Meet</span>
+          <span class="week-tag">Schema</span>
+        </div>
+      </div>
+      <div class="week-image-slot">
+        <!-- WEEK 7 IMAGE -->
+        <img src="assets/meet.png" alt="Week 7" onload="this.classList.add('loaded')">
+        <div class="slot-placeholder">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="3" y="9" width="22" height="17" rx="3" stroke="#7ec8e3" stroke-width="1.4"/><path d="M25 15l8-5v16l-8-5" stroke="#7ec8e3" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          <div class="slot-label">Week 7 Photo</div><div class="slot-hint"></div>
+        </div>
+      </div>
+      <div class="week-content">
+        <div class="week-title">Feature Expansion &amp; Online Sync</div>
+        
+        <p class="week-body">A Google Meet session aligned the team on deployment targets and future opportunities. In-office sessions with our mentor reviewed <strong>additional feature requests from other departments</strong>. We updated back-end modules, expanded the database schema for new agricultural data categories, and continued improvements to the admin-side learning module.</p>
+      </div>
+    </div>
+
+    <!-- ══ WEEK 8 ══ -->
+    <div class="week-card reveal">
+      <div class="week-sidebar">
+        <div class="week-top">
+          <div class="week-label">Week</div>
+          <div class="week-number">08</div>
+          <div class="week-icon-badge">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+              <circle cx="13" cy="14" r="5.5" stroke="#f0c674" stroke-width="1.3"/>
+              <path d="M13 8.5V6M8.5 10.5l-2-2M17.5 10.5l2-2M7.5 14H5M21 14h-2.5M10.5 19l-2 2M15.5 19l2 2" stroke="#f0c674" stroke-width="1.1" stroke-linecap="round"/>
+              <path d="M11 13.5l2 2 4-4" stroke="#f0c674" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="week-tags">
+          <span class="week-tag gld">Debugging</span>
+          <span class="week-tag">CI/CD</span>
+        </div>
+      </div>
+      <div class="week-image-slot">
+        <!-- WEEK 8 IMAGE -->
+        <img src="assets/doc8.jpg" alt="Week 8" onload="this.classList.add('loaded')">
+        <div class="slot-placeholder">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="20" r="9" stroke="#f0c674" stroke-width="1.4"/><path d="M18 11V8M11 14l-2-3M25 14l2-3M9 20H6M30 20h-3M13 28l-2 3M23 28l2 3" stroke="#f0c674" stroke-width="1.2" stroke-linecap="round"/><path d="M15.5 19.5l2.5 2.5 5-5" stroke="#f0c674" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="slot-label">Week 8 Photo</div><div class="slot-hint"></div>
+        </div>
+      </div>
+      <div class="week-content">
+        <div class="week-title">The Hard Week: Version Control Wars</div>
+        <p class="week-body">Technical difficulties dominated as the team battled complex <strong>version control issues and branch merging conflicts</strong>, causing a temporary delay in the deployment timeline. We implemented <strong>integration tests and automated CI checks</strong> to prevent future regressions, while the front-end updated layouts for newly requested functionalities from previous stakeholder meetings.</p>
+      </div>
+    </div>
+
+    <!-- ══ WEEK 9 ══ -->
+    <div class="week-card reveal">
+      <div class="week-sidebar">
+        <div class="week-top">
+          <div class="week-label">Week</div>
+          <div class="week-number">09</div>
+          <div class="week-icon-badge">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+              <rect x="4" y="2" width="13" height="21" rx="2" stroke="#a8e063" stroke-width="1.3"/>
+              <path d="M7 7h7M7 11h7M7 15h4" stroke="#a8e063" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M17 17l2 2 5-5" stroke="#a8e063" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="week-tags">
+          <span class="week-tag hl">Stabilize</span>
+          <span class="week-tag">User Manual</span>
+        </div>
+      </div>
+      <div class="week-image-slot">
+  <!-- WEEK 9 IMAGE -->
+  <img src="assets/manual.jpg" alt="Week 9" onload="this.classList.add('loaded')">
+        <div class="slot-placeholder">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="5" y="3" width="18" height="28" rx="3" stroke="#a8e063" stroke-width="1.4"/><path d="M10 11h8M10 17h8M10 23h5" stroke="#a8e063" stroke-width="1.2" stroke-linecap="round"/><path d="M26 20l4 4 6-7" stroke="#a8e063" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          <div class="slot-label">Week 9 Photo</div><div class="slot-hint"></div>
+        </div>
+      </div>
+      <div class="week-content">
+        <div class="week-title">System Stabilization &amp; Manual Writing</div>
+        <p class="week-body">Focus on stabilization and preparing deployment artifacts. A mentor-led Google Meet addressed remaining merge conflicts and finalized the <strong>deployment roadmap</strong>. We synchronized back-end branches, validated API schemas, and organized the <strong>Admin-Side User Manual</strong> with step-by-step guides for dashboard navigation and report management.</p>
+      </div>
+    </div>
+
+    <!-- ══ WEEK 10 — MILESTONE ══ -->
+    <div class="week-card milestone reveal">
+      <div class="week-sidebar">
+        <div class="week-top">
+          <div class="week-label">Week</div>
+          <div class="week-number">10</div>
+          <div class="week-icon-badge">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+              <path d="M13 2l2.5 5 5.5.8-4 3.9.9 5.5L13 14.5l-4.9 2.7.9-5.5L5 7.8l5.5-.8z" stroke="#a8e063" stroke-width="1.3" stroke-linejoin="round"/>
+              <circle cx="13" cy="20" r="4" stroke="#a8e063" stroke-width="1.2"/>
+              <path d="M11 20l1.5 1.5 3-3" stroke="#a8e063" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="week-tags">
+          <span class="week-tag hl">Milestone</span>
+          <span class="week-tag gld">Site Visit</span>
+        </div>
+      </div>
+      <div class="week-image-slot">
+        <!-- WEEK 10 IMAGE -->
+        <img src="assets/doc10.jpg" alt="Week 10" onload="this.classList.add('loaded')">
+        <div class="slot-placeholder">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="3" y="6" width="30" height="22" rx="3" stroke="#a8e063" stroke-width="1.4"/><path d="M11 20l6 5 12-11" stroke="#a8e063" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="slot-label">Week 10 Photo</div><div class="slot-hint"></div>
+        </div>
+      </div>
+      <div class="week-content">
+        <div class="milestone-badge">⭐ Technical Completion</div>
+        <div class="week-title">BU Professors Visit &amp; System Completion</div>
+        <p class="week-body">A landmark week marking the <strong>technical completion of the Business Intelligence System</strong>. A formal site visit by OJT professors from Bicol University gave us the opportunity to present the fully functional system. We also presented the completed <strong>Admin-Side User Manual</strong> with detailed tooltips and workflow descriptions. Final stability checks were performed.</p>
+      </div>
+    </div>
+
+    <!-- ══ WEEK 11 — MILESTONE ══ -->
+    <div class="week-card milestone reveal">
+      <div class="week-sidebar">
+        <div class="week-top">
+          <div class="week-label">Week</div>
+          <div class="week-number">11</div>
+          <div class="week-icon-badge">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+              <path d="M13 2c4 0 9 6 9 11s-3 9-9 9-9-4-9-9S9 2 13 2z" stroke="#a8e063" stroke-width="1.3" fill="none"/>
+              <path d="M9 22l-2 3M17 22l2 3" stroke="#f0c674" stroke-width="1.2" stroke-linecap="round"/>
+              <circle cx="13" cy="13" r="2.5" stroke="#a8e063" stroke-width="1.2"/>
+            </svg>
+          </div>
+        </div>
+        <div class="week-tags">
+          <span class="week-tag hl">Deployed 🚀</span>
+          <span class="week-tag bl">Live</span>
+        </div>
+      </div>
+      <div class="week-image-slot">
+        <!-- WEEK 11 IMAGE -->
+        <img src="assets/live.png" alt="Week 11" onload="this.classList.add('loaded')">
+        <div class="slot-placeholder">
+          <svg width="16" height="10" viewBox="10 10 10 10" fill="none"><path d="M18 4c5 0 12 8 12 14s-4 12-12 12S6 24 6 18 13 4 18 4z" stroke="#a8e063" stroke-width="1.4" fill="none"/><path d="M12 30l-3 4M24 30l3 4" stroke="#f0c674" stroke-width="1.3" stroke-linecap="round"/><circle cx="18" cy="18" r="4" stroke="#a8e063" stroke-width="1.4"/></svg>
+          <div class="slot-label">Week 11 Photo</div><div class="slot-hint"></div>
+        </div>
+      </div>
+      <div class="week-content">
+        <div class="milestone-badge">🚀 System is Live</div>
+        <div class="week-title">Launch Day — The System Goes Live</div>
+        <p class="week-body">The system was <strong>officially deployed and became operational</strong>. Tasks shifted toward completing academic requirements — the final narrative report and internship blogs. The polished User Manual was submitted to our mentor for official agency use. We provided <strong>on-call technical assistance</strong> to APAO staff, resolving production issues and monitoring server uptime during the initial launch period.</p>
+      </div>
+    </div>
+
+    <!-- ══ WEEK 12 ══ -->
+    <div class="week-card reveal">
+      <div class="week-sidebar">
+        <div class="week-top">
+          <div class="week-label">Week</div>
+          <div class="week-number">12</div>
+          <div class="week-icon-badge">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+              <path d="M4 22c0 0 2-8 9-10 4-1 8 0 10-6C21 4 15 2 9 6 4 9 4 16 4 22z" stroke="#a8e063" stroke-width="1.3" fill="none"/>
+              <path d="M4 22c3-3 6-5 10-6" stroke="#a8e063" stroke-width="1.2" stroke-linecap="round" fill="none" opacity=".6"/>
+            </svg>
+          </div>
+        </div>
+        <div class="week-tags">
+          <span class="week-tag gld">Final Week</span>
+          <span class="week-tag">Farming</span>
+          <span class="week-tag hl">Wrap-up</span>
+        </div>
+      </div>
+      <div class="week-image-slot">
+  <!-- WEEK 12 IMAGE -->
+  <img src="assets/farm.png" alt="Week 12" onload="this.classList.add('loaded')">
+        <div class="slot-placeholder">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M5 32c0 0 3-12 14-15 5-2 10 0 13-8C30 6 22 3 13 8 6 12 5 24 5 32z" stroke="#a8e063" stroke-width="1.4" fill="none"/><path d="M5 32c5-4 9-7 14-8" stroke="#a8e063" stroke-width="1.3" stroke-linecap="round" fill="none" opacity=".5"/></svg>
+          <div class="slot-label">Week 12 Photo</div><div class="slot-hint"></div>
+        </div>
+      </div>
+      <div class="week-content">
+        <div class="week-title">Back to the Roots — Literally</div>
+        <p class="week-body">The final week focused on rendering remaining hours and closing out the program. As service to the agency, the team participated in <strong>farming activities at the Albay Farmers' Bounty Village (AFBVille)</strong> — gaining a deeper appreciation for the agricultural sector our system was built to support. All academic submissions, technical handovers, and a final team debriefing concluded the internship.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="closing">
+  <div class="closing-bg"></div>
+  <div class="closing-inner reveal">
+    <div class="section-label" style="justify-content:center;margin-bottom:2.5rem;">Reflection</div>
+    <p class="closing-quote">"What began as lines of code became a tool that <span>real people depend on</span> — and that changes everything about how you write it."</p>
+    <div class="closing-attr">— Karl, OJT Intern · APAO Business Intelligence System · 2025</div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-brand">Field Notes.</span>
+  <div class="footer-note">OJT Internship Blog · Bicol University<br>Albay Provincial Agricultural Office · 12 Weeks</div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target);} }), {threshold:.07});
+  document.querySelectorAll('.reveal').forEach((el,i) => { el.style.transitionDelay=(i*.03)+'s'; io.observe(el); });
+
+  document.querySelectorAll('.week-image-slot img').forEach(img => {
+    if (!img.src || img.src === window.location.href) { img.style.display='none'; return; }
+    img.addEventListener('error', () => { img.style.display='none'; });
+    img.addEventListener('load', () => { img.classList.add('loaded'); if(img.nextElementSibling) img.nextElementSibling.style.display='none'; });
+  });
+
+  // Create a single hidden file input used for local preview uploads
+  const fileInput = document.createElement('input');
+  fileInput.type = 'file';
+  fileInput.accept = 'image/*';
+  fileInput.style.display = 'none';
+  document.body.appendChild(fileInput);
+
+  // For slots without an image, show an "Add photo" button that previews the selected file
+  document.querySelectorAll('.week-image-slot').forEach(slot => {
+    const img = slot.querySelector('img');
+    const placeholder = slot.querySelector('.slot-placeholder');
+    if (!img) return;
+    const isEmpty = !img.src || img.src === window.location.href || img.style.display === 'none';
+    if (isEmpty && placeholder) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'upload-btn';
+      btn.textContent = 'Add photo';
+      placeholder.appendChild(btn);
+
+      btn.addEventListener('click', () => {
+        // remember which slot triggered the picker
+        slot.__uploadTargetImg = img;
+        fileInput.click();
+      });
+    }
+  });
+
+  fileInput.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      // Find the most recent slot that opened the picker (simple approach)
+      const targetImg = document.querySelector('.week-image-slot').__uploadTargetImg || document.querySelector('.week-image-slot img:not([src])');
+      // better: search all slots for __uploadTargetImg
+      let found = null;
+      document.querySelectorAll('.week-image-slot').forEach(s => { if (s.__uploadTargetImg) found = s; });
+      const slot = found || document.querySelector('.week-image-slot');
+      if (!slot) return;
+      const img = slot.__uploadTargetImg || slot.querySelector('img');
+      const placeholder = slot.querySelector('.slot-placeholder');
+      img.src = ev.target.result;
+      img.style.display = '';
+      img.classList.add('loaded');
+      if (placeholder) placeholder.style.display = 'none';
+      // cleanup
+      delete slot.__uploadTargetImg;
+      fileInput.value = '';
+    };
+    reader.readAsDataURL(file);
+  });
+</script>
 </body>
 </html>
